@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>定心居｜中風出院首週照護與復健交接平台</title>
+  <meta name="description" content="從出院通知到第一次復健，陪家庭確認每一步由誰接手。提供免費中風出院首週交接表、定心居照護小誌與專人資源協調。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+/* 定心居品牌視覺系統：呼應簡報深青綠 (#103D42 / #153F44)、暖米白 (#FAF7EF)、陶土棕 (#99512D) 與暖金 (#FFD49B) */
+:root {
+  --bg-cream: #FAF7EF;
+  --bg-warm: #F3EEE2;
+  --surface: #FFFFFF;
+  --teal-dark: #103D42;
+  --teal-main: #153F44;
+  --teal-soft: #E6EFEF;
+  --terracotta: #99512D;
+  --amber: #FFD49B;
+  --amber-deep: #D98A3A;
+  --ink: #162B2E;
+  --ink-muted: #4D6265;
+  --border: #DDD5C4;
+  --shadow: 0 10px 30px rgba(16, 61, 66, 0.08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin: 0 auto;
+}
+
+main,
+section,
+header,
+footer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hero-grid > *,
+.lead-grid > *,
+.pricing-grid > *,
+.footer-grid > *,
+.form-grid > *,
+.admin-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 導覽列 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(16, 61, 66, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 212, 155, 0.18);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+}
+
+.brand-sub {
+  font-size: 0.9rem;
+  color: #DCE7E7;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: #FAF7EF;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover {
+  color: var(--amber);
+}
+
+.main-nav .nav-cta {
+  background: var(--amber);
+  color: var(--teal-dark);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.main-nav .nav-cta:hover {
+  background: #FFE2BA;
+  color: var(--teal-dark);
+}
+
+/* Hero 主視覺 */
+.hero {
+  background: linear-gradient(135deg, var(--teal-dark) 0%, #194D53 100%);
+  color: #FFFFFF;
+  padding: 56px 0 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 212, 155, 0.16);
+  color: var(--amber);
+  border: 1px solid rgba(255, 212, 155, 0.35);
+}
+
+.pill-source {
+  background: rgba(255, 255, 255, 0.12);
+  color: #E8F0F0;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  line-height: 1.32;
+  margin: 0 0 18px;
+  color: #FFFFFF;
+}
+
+.hero-lead {
+  font-size: 1.06rem;
+  color: #E2ECEC;
+  margin: 0 0 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hero-note {
+  font-size: 0.9rem;
+  color: var(--amber);
+  margin: 0;
+}
+
+.hero-timeline {
+  background: rgba(250, 247, 239, 0.97);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--terracotta);
+}
+
+.timeline-heading {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  color: var(--teal-dark);
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.timeline-list li {
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.timeline-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.step-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  margin-bottom: 2px;
+}
+
+.timeline-list strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--teal-dark);
+  margin-bottom: 3px;
+}
+
+.timeline-list p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* 按鈕 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: #824323;
+}
+
+.hero .btn-primary {
+  background: var(--amber);
+  color: var(--teal-dark);
+}
+
+.hero .btn-primary:hover {
+  background: #FFE2BA;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+.btn-outline:hover {
+  background: var(--teal-soft);
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* 通用區塊標題 */
+.section {
+  padding: 60px 0;
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.section-head h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  color: var(--teal-dark);
+  margin: 0 0 10px;
+}
+
+.section-desc {
+  max-width: 780px;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+/* 工具列與表單卡片 */
+.tool-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-warm);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.progress-wrap {
+  flex: 1 1 280px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--teal-dark);
+}
+
+.progress-bar {
+  height: 10px;
+  background: #DFD8C8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal-main), var(--terracotta));
+  transition: width 0.25s ease;
+}
+
+.toolbar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.handover-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 24px;
+}
+
+.checklist-box {
+  border: 1.5px solid var(--teal-soft);
+  background: #F7FAFA;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 0;
+}
+
+.checklist-box legend {
+  font-weight: 700;
+  color: var(--teal-dark);
+  padding: 0 8px;
+  font-size: 1rem;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px 18px;
+  margin-top: 6px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.check-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal-dark);
+  flex-shrink: 0;
+}
+
+.form-section {
+  border-top: 1px solid #EAE4D7;
+  padding-top: 20px;
+}
+
+.form-section-highlight {
+  background: #FFFDF8;
+  border: 1.5px solid #EAD7B8;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.form-section-title {
+  margin-bottom: 14px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--teal-dark);
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.badge-privacy {
+  background: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.form-section-title h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--teal-dark);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--teal-main);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #CFC6B4;
+  border-radius: 8px;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: #FFFFFF;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--teal-dark);
+  box-shadow: 0 0 0 3px rgba(16, 61, 66, 0.12);
+}
+
+/* 群組分享框 */
+.share-box {
+  margin-top: 22px;
+  background: var(--teal-dark);
+  color: #FFFFFF;
+  border-radius: var(--radius);
+  padding: 24px 26px;
+}
+
+.share-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.share-head h3 {
+  margin: 0 0 4px;
+  color: var(--amber);
+  font-size: 1.12rem;
+}
+
+.share-head p {
+  margin: 0;
+  color: #DCE7E7;
+  font-size: 0.9rem;
+}
+
+.share-head .btn-primary {
+  background: var(--amber);
+  color: var(--teal-dark);
+}
+
+.share-textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  background: #FAF7EF;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.copy-feedback {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--amber);
+  min-height: 1.2em;
+}
+
+/* 期刊區 */
+.journal-section {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.issue-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.issue-tab {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--teal-main);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.issue-tab.active {
+  background: var(--teal-dark);
+  color: var(--amber);
+  border-color: var(--teal-dark);
+}
+
+.journal-article {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--terracotta);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.journal-article h3 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.55rem;
+  color: var(--teal-dark);
+  margin: 0 0 16px;
+}
+
+.article-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #EFEAE0;
+}
+
+.article-block h4 {
+  margin: 0 0 8px;
+  color: var(--terracotta);
+  font-size: 1.1rem;
+}
+
+.article-callout {
+  background: #FAF7EF;
+  border-left: 4px solid var(--teal-dark);
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 18px;
+  font-weight: 500;
+}
+
+/* 方案與定價 */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pricing-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.pricing-featured {
+  border-color: var(--terracotta);
+  border-width: 2.5px;
+  background: #FFFDF8;
+}
+
+.plan-tier {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  margin-bottom: 6px;
+}
+
+.pricing-card h3 {
+  margin: 0 0 10px;
+  color: var(--teal-dark);
+  font-size: 1.25rem;
+}
+
+.plan-price {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin: 0 0 16px;
+}
+
+.plan-price small {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.plan-list {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  flex-grow: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.boundary-notice {
+  margin-top: 22px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+/* 名單登記區 */
+.lead-section {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+}
+
+.lead-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.first-reply-quote {
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 0 10px 10px 0;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+
+.first-reply-quote span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.source-simulator {
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.sim-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sim-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--teal-dark);
+}
+
+.sim-btn.active {
+  background: var(--teal-dark);
+  color: var(--amber);
+  border-color: var(--teal-dark);
+}
+
+.register-card {
+  background: var(--surface);
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 14px;
+}
+
+.register-card h3 {
+  margin: 0 0 4px;
+  color: var(--teal-dark);
+}
+
+.consent-check {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.register-result {
+  background: #EDF7F4;
+  border: 1.5px solid var(--teal-dark);
+  color: var(--teal-dark);
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+}
+
+/* 營運測試儀表板 */
+.admin-panel-wrap {
+  margin-top: 28px;
+}
+
+.admin-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.admin-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.metric-box {
+  background: var(--bg-cream);
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--teal-dark);
+  margin: 4px 0;
+}
+
+.metric-box small {
+  font-size: 0.8rem;
+  color: var(--terracotta);
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.leads-table-wrap {
+  overflow-x: auto;
+}
+
+.leads-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.leads-table th,
+.leads-table td {
+  border-bottom: 1px solid #EAE4D7;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.leads-table th {
+  background: var(--bg-warm);
+  color: var(--teal-dark);
+}
+
+/* 頁尾 */
+.site-footer {
+  background: var(--teal-dark);
+  color: #DCE7E7;
+  padding: 40px 0;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.2fr;
+  gap: 28px;
+}
+
+.footer-brand {
+  color: var(--amber);
+  font-size: 1.1rem;
+}
+
+.site-footer h4 {
+  margin: 0 0 8px;
+  color: var(--amber);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.print-only-header {
+  display: none;
+}
+
+/* 響應式 */
+@media (max-width: 900px) {
+  .hero-grid,
+  .pricing-grid,
+  .lead-grid,
+  .footer-grid,
+  .admin-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal-article {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    white-space: nowrap;
+    font-size: 1.25rem;
+  }
+
+  .brand-sub {
+    font-size: 0.85rem;
+  }
+
+  .main-nav {
+    width: 100%;
+    gap: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .main-nav .nav-cta {
+    margin-left: auto;
+    padding: 5px 12px;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
+  .pill {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .handover-card,
+  .register-card,
+  .share-box,
+  .hero-timeline {
+    padding: 20px 16px;
+  }
+
+  .checklist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 列印 / 另存 A4 PDF 樣式 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: block;
+    border-bottom: 2px solid #103D42;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .print-only-header h1 {
+    margin: 0 0 4px;
+    font-size: 16pt;
+    color: #103D42;
+  }
+
+  .print-only-header p {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #333333;
+  }
+
+  .section {
+    padding: 0;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .handover-card {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    gap: 12px;
+  }
+
+  .form-section,
+  .checklist-box {
+    break-inside: avoid;
+    padding: 10px 12px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    border: 1px solid #999999;
+    padding: 5px 8px;
+    font-size: 10pt;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="定心居首頁">
+        <span class="brand-mark">定心居</span>
+        <span class="brand-sub">中風出院首週照護與復健</span>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#tool">首週交接表</a>
+        <a href="#journal">照護小誌</a>
+        <a href="#services">協調方案</a>
+        <a href="#lead-form" class="nav-cta">領表與預約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 主視覺區 -->
+    <section class="hero no-print">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="pill">出院前 24–72 小時行動指引</span>
+            <span class="pill pill-source" id="sourceBadge">來源：品牌基地直接造訪</span>
+          </div>
+          <h1>從出院通知到第一次復健，<br />陪家庭確認每一步由誰接手。</h1>
+          <p class="hero-lead">
+            醫生剛說「明天可以出院」，家人在群組裡各自打電話，卻不知道車誰開、下一段時間誰陪、復健候補何時再問？<br />
+            打開一張定心居首週交接表，五分鐘對齊分工，把混亂收進同一張紙。
+          </p>
+          <div class="hero-actions">
+            <a href="#tool" class="btn btn-primary">免費填寫首週交接表</a>
+            <a href="#journal" class="btn btn-secondary">讀創刊號：今晚先問三句話</a>
+          </div>
+          <p class="hero-note">
+            ✓ 資料自動暫存本機不遺失　✓ 可產生去病況隱私群組分工短句　✓ 支援 A4 列印／另存 PDF
+          </p>
+        </div>
+
+        <aside class="hero-timeline" aria-label="出院首週三階段關鍵任務">
+          <h2 class="timeline-heading">出院首週，只需要先穩住這三步</h2>
+          <ol class="timeline-list">
+            <li>
+              <span class="step-tag">第 1 步｜離院前 24 小時</span>
+              <strong>分開確認「誰去接」與「誰在家等」</strong>
+              <p>詢問病人本人體力偏好，離院前請醫護現場示範還沒學會的進食或移位動作。</p>
+            </li>
+            <li>
+              <span class="step-tag">第 2 步｜返家第 1–3 天</span>
+              <strong>只傳分工進家庭群組，照護細節留給照顧者</strong>
+              <p>把誰何時到、備援電話寫清楚，不讓親戚在群組對隱私下指導棋。</p>
+            </li>
+            <li>
+              <span class="step-tag">第 3 步｜首次復健與候補</span>
+              <strong>把「等通知」改成「誰在哪天再回電」</strong>
+              <p>拿到轉介單卻還在排隊時，填上聯絡窗口與下次回電日，或交給協調員追蹤。</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 互動核心工具：中風出院首週交接表 -->
+    <section id="tool" class="section tool-section">
+      <div class="container">
+        <div class="section-head no-print">
+          <span class="eyebrow">免費家庭工具 · 試讀 v2 改版（依五位照顧者試讀修訂）</span>
+          <h2>中風出院首週交接表</h2>
+          <p class="section-desc">
+            輸入後系統會自動儲存在您的裝置瀏覽器中（重新整理不會清除），完成後可產生「不含病況隱私的群組分工短句」，或直接列印成 A4 紙本貼在冰箱與床頭。
+          </p>
+        </div>
+
+        <!-- 工具控制列與進度條 -->
+        <div class="tool-toolbar no-print">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>首週七項準備進度</span>
+              <strong id="progressText">0 / 7 項已確認</strong>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn btn-outline btn-sm" id="loadSampleBtn">載入家庭範例</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearFormBtn">清空重填</button>
+            <button type="button" class="btn btn-primary btn-sm" id="printBtn">列印 / 另存 A4 PDF</button>
+          </div>
+        </div>
+
+        <!-- 列印專用抬頭 -->
+        <div class="print-only-header">
+          <h1>定心居｜中風出院首週交接表（家屬自留完整版）</h1>
+          <p>原則：每一項寫明負責人與時間；尚未約成的復健或居服，務必填寫聯絡窗口與下次確認日。</p>
+        </div>
+
+        <form id="handoverForm" class="handover-card" autocomplete="off">
+          <!-- 七項待辦快檢 -->
+          <fieldset class="checklist-box">
+            <legend>一、出院首週七項必檢待辦（打勾代表已完成確認）</legend>
+            <div class="checklist-grid">
+              <label class="check-item"><input type="checkbox" name="chk" value="1" /><span>1. 已問過病人本人偏好的照顧與復健時段</span></label>
+              <label class="check-item"><input type="checkbox" name="chk" value="2" /><span>2. 已確認「誰去醫院接」與「誰在家準備」</span></label>
+              <label class="check-item"><input type="checkbox" name="chk" value="3" /><span>3. 已安排無障礙接送車型或陪同攙扶人手</span></label>
+              <label class="check-item"><input type="checkbox" name="chk" value="4" /><span>4. 已請醫護示範進食、移位或溝通注意事項</span></label>
+              <label class="check-item"><input type="checkbox" name="chk" value="5" /><span>5. 已留存 24 小時內緊急備援聯絡人電話</span></label>
+              <label class="check-item"><input type="checkbox" name="chk" value="6" /><span>6. 已確認首次復健日期，或記下候補下次回電日</span></label>
+              <label class="check-item"><input type="checkbox" name="chk" value="7" /><span>7. 已把「去隱私分工短句」傳給接手家人</span></label>
+            </div>
+          </fieldset>
+
+          <!-- 區塊 0：病人本人偏好（回應讀者 D 回饋） -->
+          <div class="form-section form-section-highlight">
+            <div class="form-section-title">
+              <span class="badge">先問本人</span>
+              <h3>病人本人偏好與最在意的事（給照顧團隊與家人對齊）</h3>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>病人稱呼（可用代號）</span>
+                <input type="text" id="patientName" placeholder="例如：爸爸／黃先生" />
+              </label>
+              <label class="field">
+                <span>體力較好、願意出門復健的時段</span>
+                <select id="preferredTime">
+                  <option value="">請先詢問病人本人後選擇</option>
+                  <option value="上午精神較好（09:00–11:30）">上午精神較好（09:00–11:30）</option>
+                  <option value="下午血壓較穩（14:00–16:30）">下午血壓較穩（14:00–16:30）</option>
+                  <option value="需視當日午睡或頭暈狀況彈性調整">需視當日午睡或頭暈狀況彈性調整</option>
+                </select>
+              </label>
+              <label class="field field-full">
+                <span>病人現在最在意或最擔心的一件事</span>
+                <input type="text" id="patientConcern" placeholder="例如：想睡自己的床、不想上午起床頭暈去復健、上廁所不想一直麻煩孩子" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 區塊 1：出院當天 -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="badge">01 出院當天</span>
+              <h3>誰去接、誰在家等、下一段時間誰陪你</h3>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>預計離院日期與時間</span>
+                <input type="text" id="dischargeTime" placeholder="例如：12/15（五）上午 10:30" />
+              </label>
+              <label class="field">
+                <span>去醫院辦手續與接送的人（含車型）</span>
+                <input type="text" id="pickupPerson" placeholder="例如：大兒子（已預約無障礙計程車）" />
+              </label>
+              <label class="field">
+                <span>先在家開門、準備床位與餐點的人</span>
+                <input type="text" id="homeWaitPerson" placeholder="例如：媽媽＋阿姨" />
+              </label>
+              <label class="field">
+                <span>返家或暫住地點</span>
+                <input type="text" id="returnLocation" placeholder="例如：板橋老家一樓孝親房" />
+              </label>
+              <label class="field">
+                <span>返家第一段時間誰陪你（取代「交班」）</span>
+                <input type="text" id="firstCaregiver" placeholder="例如：女兒林小姐（週五下午至週日）" />
+              </label>
+              <label class="field">
+                <span>找不到人時的備援聯絡電話</span>
+                <input type="text" id="backupPhone" placeholder="例如：表哥 0912-345-678" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 區塊 2：生活照護（僅留存主要照顧者自用，回應讀者 E 回饋） -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="badge badge-privacy">02 生活照護 · 主要照顧者自留（不自動放進群組轉傳）</span>
+              <h3>離院前還沒學會的動作，先找團隊示範一次</h3>
+            </div>
+            <div class="form-grid">
+              <label class="field field-full">
+                <span>院方交代的進食、移位、用藥與溝通注意事項</span>
+                <textarea id="careNotes" rows="2" placeholder="例如：喝水需加增稠劑防嗆咳；下床需從右側攙扶；血壓超過 160 暫緩練習"></textarea>
+              </label>
+              <label class="field">
+                <span>已完成現場示範的項目</span>
+                <input type="text" id="demoDone" placeholder="例如：輪椅轉移到床邊（已錄 30 秒影片）" />
+              </label>
+              <label class="field">
+                <span>離院前還想問清楚的事 ＆ 負責詢問的人</span>
+                <input type="text" id="demoTodo" placeholder="例如：軟質餐怎麼剪碎／由林小姐問營養師" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 區塊 3：首次復健與候補追蹤（回應讀者 C 回饋） -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="badge">03 首次復健</span>
+              <h3>已約好寫陪同與交通；還在候補就寫下一次哪天再問</h3>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>目前預約狀態</span>
+                <select id="rehabStatus">
+                  <option value="已確定首次復健日期">已確定首次復健日期</option>
+                  <option value="還在排隊候補中（尚未約成）">還在排隊候補中（尚未約成）</option>
+                  <option value="擬申請居家復健／長照專業服務">擬申請居家復健／長照專業服務</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>轉介院所／復健單位名稱</span>
+                <input type="text" id="rehabUnit" placeholder="例如：立安復健科診所（職能＋物理治療）" />
+              </label>
+              <label class="field">
+                <span>已約定日期時間 ＆ 必帶文件</span>
+                <input type="text" id="rehabDate" placeholder="例如：12/19（二）14:30｜必帶健保卡＋轉介單影本" />
+              </label>
+              <label class="field">
+                <span>陪同人與交通方式</span>
+                <input type="text" id="rehabCompanion" placeholder="例如：次子請半天假陪同＋復康巴士" />
+              </label>
+              <label class="field">
+                <span>尚未約成時：窗口電話與負責聯絡人</span>
+                <input type="text" id="waitlistContact" placeholder="例如：陳治療師 (02)2345-6789／由陳先生負責問" />
+              </label>
+              <label class="field">
+                <span>下次主動回電確認日（不傻等通知）</span>
+                <input type="text" id="nextCallDate" placeholder="例如：12/17（日）上午 10:00 再打去確認候補" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 區塊 4：首週回訪 -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span class="badge">04 首週回訪</span>
+              <h3>返家第 3–7 天對齊：實際誰接手、還卡在哪裡</h3>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>下週主要接手照顧的人</span>
+                <input type="text" id="weekNextPerson" placeholder="例如：白天申請居家服務員 2 小時＋晚上媽媽顧" />
+              </label>
+              <label class="field">
+                <span>還沒解決的卡關問題</span>
+                <input type="text" id="unresolvedIssue" placeholder="例如：1966 照管專員尚未到府評估／助行器高度待調" />
+              </label>
+              <label class="field">
+                <span>下一步動作 ＆ 由誰追蹤</span>
+                <input type="text" id="nextAction" placeholder="例如：週四前追蹤 1966 案件進度（由林小姐追蹤）" />
+              </label>
+              <label class="field">
+                <span>預計回覆家庭群組時間</span>
+                <input type="text" id="replyDeadline" placeholder="例如：12/19（二）晚上 20:00 前回報結果" />
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <!-- 產生「去病況隱私」群組分工短句（回應讀者 A & E） -->
+        <div class="share-box no-print">
+          <div class="share-head">
+            <div>
+              <h3>家庭群組分工短句（已自動排除照護隱私細節）</h3>
+              <p>只整理時間、接送人、復健候補窗口與備援電話，方便分享給有親戚的 LINE 群組。</p>
+            </div>
+          </div>
+          <textarea id="sharePreview" class="share-textarea" rows="4" readonly aria-label="可轉傳的家庭群組分工短句"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 期刊區：《定心居照護小誌》創刊號 -->
+    <section id="journal" class="section journal-section no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">定心居照護小誌 · 每週五 12:00 發布 · 五分鐘讀完</span>
+          <h2>創刊號與四週固定類目預告</h2>
+          <p class="section-desc">
+            編輯方針：為明天就要接中風家人出院、今晚得決定誰接手的家庭，每期提供一個具體情境、三步驟核對與一句可轉傳的填空句。
+          </p>
+        </div>
+
+        <!-- 刊期切換頁籤 -->
+        <div class="issue-tabs" role="tablist" aria-label="照護小誌期數切換">
+          <button type="button" class="issue-tab active" role="tab" aria-selected="true" data-issue="1">第 1 期（創刊號）｜出院分工</button>
+          <button type="button" class="issue-tab" role="tab" aria-selected="false" data-issue="2">第 2 期（存稿）｜返家第一晚</button>
+          <button type="button" class="issue-tab" role="tab" aria-selected="false" data-issue="3">第 3 期（存稿）｜復健交通</button>
+          <button type="button" class="issue-tab" role="tab" aria-selected="false" data-issue="4">第 4 期（存稿）｜候補改約</button>
+        </div>
+
+        <article class="journal-article" id="journalContent">
+          <!-- 由 app.js 動態切換，預設渲染創刊號完整內文 -->
+        </article>
+      </div>
+    </section>
+
+    <!-- 服務邊界與定價方案（12/02 營收設計落地） -->
+    <section id="services" class="section services-section no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">免費自留工具 vs. 付費代為協調 · 清楚分界</span>
+          <h2>如果全家都在上班，需要專人幫你確認資源嗎？</h2>
+          <p class="section-desc">
+            交接表與小誌永遠免費。唯有當您需要協調員實際打電話替您核對居服時段、追復健候補與建立備案時，才需要委託付費服務。
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <span class="plan-tier">免費層 · 自助工具</span>
+            <h3>首週交接表 ＋ 照護小誌</h3>
+            <p class="plan-price">NT$ 0 <small>/ 家庭自留</small></p>
+            <ul class="plan-list">
+              <li>互動填寫並暫存於瀏覽器，支援 A4 列印</li>
+              <li>一鍵產生去隱私之群組轉傳填空句</li>
+              <li>每週五固定寄出 5 分鐘出院照護行動表</li>
+            </ul>
+            <a href="#tool" class="btn btn-outline full-width">立即使用免費工具</a>
+          </div>
+
+          <div class="pricing-card pricing-featured">
+            <span class="plan-tier">標準層 · 基準主力服務</span>
+            <h3>首週按案資源協調</h3>
+            <p class="plan-price">NT$ 3,000 <small>/ 案（首週結案）</small></p>
+            <ul class="plan-list">
+              <li>出院前 30 分鐘需求盤點與病人偏好對焦</li>
+              <li>代為聯繫並核對居家照護／短照時段（最多 5 窗口）</li>
+              <li>追蹤首次復健預約與候補名單下次回電窗口</li>
+              <li>產出核對版交接表 ＋ 首週第 3 日、第 7 日回訪</li>
+            </ul>
+            <a href="#lead-form" class="btn btn-primary full-width" data-select-plan="consult">預約專人協助確認</a>
+          </div>
+
+          <div class="pricing-card">
+            <span class="plan-tier">進階層 · 跨月銜接</span>
+            <h3>30 日復健與長照銜接陪跑</h3>
+            <p class="plan-price">NT$ 6,800 <small>/ 30 日專案</small></p>
+            <ul class="plan-list">
+              <li>包含標準層全部首週協調項目</li>
+              <li>第 2–4 週每週一次復健與長照 2.0 進度對齊</li>
+              <li>協助媒合候補替補與喘息服務窗口</li>
+              <li>第 30 日完成交接結案，不綁自動續訂</li>
+            </ul>
+            <a href="#lead-form" class="btn btn-outline full-width" data-select-plan="advanced">諮詢 30 日陪跑</a>
+          </div>
+        </div>
+
+        <p class="boundary-notice">
+          <strong>服務邊界聲明：</strong>協調費僅涵蓋需求盤點、窗口聯繫、資源核對與首週回訪；實際居家服務、機構床位、無障礙接送、輔具租購及醫療復健費用，一律由各提供單位依公開價目另行報價。所有復健項目與醫療照護，皆依醫院主治醫師與治療團隊之評估醫囑執行。
+        </p>
+      </div>
+    </section>
+
+    <!-- 回家的路：領表名單登記與專人預約（12/09 導流落地） -->
+    <section id="lead-form" class="section lead-section no-print">
+      <div class="container lead-grid">
+        <div class="lead-info">
+          <span class="eyebrow">回家的路 · 留下聯絡方式帶走下一期行動表</span>
+          <h2>領取完整出院行動指南，或請協調員先幫你看哪一步最卡</h2>
+          <p>
+            平台觸及是租來的，只有願意留下的聯絡方式能真正接住您。填寫右側資料後，我們會在第一時間確認您的需求：
+          </p>
+          <blockquote class="first-reply-quote">
+            「接送、生活照護、第一次復健，哪一件最需要人幫忙？」<br />
+            <span>—— 定心居第一封專人回覆確認問候</span>
+          </blockquote>
+
+          <div class="source-simulator">
+            <span>導流來源偵測（可切換模擬 12/09 雙入口）：</span>
+            <div class="sim-buttons">
+              <button type="button" class="sim-btn" data-src="fb">Facebook 置頂留言 (?src=fb)</button>
+              <button type="button" class="sim-btn" data-src="line">LINE 官方選單 (?src=line)</button>
+              <button type="button" class="sim-btn" data-src="direct">直接造訪基地</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="registerForm" class="register-card">
+          <h3>領表名單登記 ＆ 專人協助預約</h3>
+          <label class="field">
+            <span>您的稱呼 *</span>
+            <input type="text" id="regName" required placeholder="例如：林小姐／陳先生" />
+          </label>
+          <label class="field">
+            <span>Email 或 LINE ID *</span>
+            <input type="text" id="regContact" required placeholder="例如：example@gmail.com 或 LINE ID" />
+          </label>
+          <label class="field">
+            <span>家人目前出院階段 *</span>
+            <select id="regStage" required>
+              <option value="即將出院（7 天內）">即將出院（7 天內）</option>
+              <option value="剛返家第一週">剛返家第一週</option>
+              <option value="從機構準備返家">從機構準備返家</option>
+              <option value="先替長輩預做準備">先替長輩預做準備</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>目前最需要幫忙或最卡關的一件事 *</span>
+            <select id="regNeed" required>
+              <option value="出院接送與家人分工">出院接送與家人分工</option>
+              <option value="返家生活照護與居服人力">返家生活照護與居服人力</option>
+              <option value="第一次復健預約或候補追蹤">第一次復健預約或候補追蹤</option>
+              <option value="以上都需要，想先聽說明">以上都需要，想先聽說明</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>選擇需求類型 *</span>
+            <select id="regIntent" required>
+              <option value="free">免費領取交接表 ＋ 接收每週五照護小誌（NT$0）</option>
+              <option value="consult">免費領表 ＋ 預約專人首週資源協調諮詢（基準 NT$3,000/案）</option>
+              <option value="advanced">免費領表 ＋ 預約 30 日復健銜接陪跑諮詢（NT$6,800）</option>
+            </select>
+          </label>
+          <label class="check-item consent-check">
+            <input type="checkbox" id="regConsent" required />
+            <span>我同意定心居依上述聯絡方式寄送首週照護小誌或回覆資源核對需求（同戶只計入一次有效家庭紀錄）。</span>
+          </label>
+          <button type="submit" class="btn btn-primary full-width">送出領表與確認需求</button>
+          <div id="registerResult" class="register-result" hidden></div>
+        </form>
+      </div>
+
+      <!-- 課堂營運指標與名單測試紀錄（可收合檢視） -->
+      <div class="container admin-panel-wrap">
+        <details class="admin-panel">
+          <summary>團隊營運指標測試儀表板（12/09 北極星指標與來源追蹤檢核）</summary>
+          <div class="admin-metrics">
+            <div class="metric-box">
+              <span class="metric-label">北極星｜有效家庭累積數（本機測試）</span>
+              <strong id="metricLeads">0 戶</strong>
+              <small>首月基準目標：50 戶</small>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">輔助指標｜預約付費協調意向率</span>
+              <strong id="metricIntentRate">0%</strong>
+              <small>基準假設：40%（警戒線 &lt;20%）</small>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">FB 社團 vs. LINE 來源筆數</span>
+              <strong id="metricSources">FB 0 / LINE 0 / 其他 0</strong>
+              <small>對應雙入口回家的路</small>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="exportLeadsBtn">匯出測試名單 CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearLeadsBtn">清除本機測試名單</button>
+          </div>
+          <div class="leads-table-wrap">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>時間</th>
+                  <th>稱呼</th>
+                  <th>聯絡方式</th>
+                  <th>階段</th>
+                  <th>最卡關事項</th>
+                  <th>意向</th>
+                  <th>導流來源</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾：團隊分工與誠實聲明 -->
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <strong class="footer-brand">定心居｜中風出院後照護與復健</strong>
+        <p class="footer-desc">
+          陪伴中風家庭從出院通知走到第一次復健，把分工做成一張清楚的行動表。
+        </p>
+      </div>
+      <div>
+        <h4>團隊分工（媒體創新創業小組）</h4>
+        <p class="footer-team">
+          范渝棻（照護流程／訪談試讀）・陳莉玲（機構資源／財務覆核）・吳文堯（小誌撰稿／社群營運）・鄭明杰（網頁與表單系統）・黃慶輝（營收模型／夥伴洽談）
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <h4>課程演練與 AI 協作揭露</h4>
+        <p>
+          本品牌網頁為《媒體創新創業》課程 11/11–12/09 五週實作原型；頁面結構與互動工具部分由 AI 協助整理，所有照護流程與服務邊界均經團隊人工核對。本服務不提供醫療診斷或復健處方，醫療與復健項目請依醫院專業團隊評估為準。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+// 單檔離線安全存取包裝（避免部分手機檔案檢視器禁用 localStorage 時中斷互動）
+const _memStore = {};
+function safeGet(store, k) {
+  try { return store.getItem(k); } catch { return _memStore[k] ?? null; }
+}
+function safeSet(store, k, v) {
+  _memStore[k] = v;
+  try { store.setItem(k, v); } catch {}
+}
+function safeRemove(store, k) {
+  delete _memStore[k];
+  try { store.removeItem(k); } catch {}
+}
+
+// 定心居互動品牌網頁核心邏輯：
+// 1. 首週交接表自動儲存於 localStorage（解決重整遺失問題）
+// 2. 一鍵產生「去病況隱私」群組分工短句（回應讀者 A & E 回饋）
+// 3. 照護小誌四期內容切換（第 1 期創刊號完整文章 + 第 2-4 期存稿預告）
+// 4. 導流來源偵測 (?src=fb / ?src=line) 與領表預約測試名單儀表板
+
+const STORAGE_FORM_KEY = 'dingxinju_handover_v2';
+const STORAGE_LEADS_KEY = 'dingxinju_leads_v1';
+
+const FORM_FIELD_IDS = [
+  'patientName', 'preferredTime', 'patientConcern',
+  'dischargeTime', 'pickupPerson', 'homeWaitPerson',
+  'returnLocation', 'firstCaregiver', 'backupPhone',
+  'careNotes', 'demoDone', 'demoTodo',
+  'rehabStatus', 'rehabUnit', 'rehabDate',
+  'rehabCompanion', 'waitlistContact', 'nextCallDate',
+  'weekNextPerson', 'unresolvedIssue', 'nextAction', 'replyDeadline'
+];
+
+const ISSUES_DATA = {
+  1: {
+    meta: '第 1 期（創刊號）｜類目：01 出院分工｜2026 年 12 月｜閱讀時間 5 分鐘',
+    title: '明天就出院，今晚先問家人三句話',
+    html: `
+      <p>週三下午主治醫師查房時說了一句：「指數穩定了，明天早上就可以辦出院。」很多家屬當下腦袋一片空白。走出病房拿出手機，一邊要請假、一邊在家庭群組問「明天誰有空」，一邊滑著醫院給的 1966 與長照單張。最後常常出現兩種狀況：要嘛每個人都在說「我再看看」，到了隔天早上沒人開車；要嘛三個人同時打電話去問同一家復健診所，卻沒人問清楚家裡床鋪和輪椅怎麼搬。</p>
+      <p>出院前最後一個晚上，你不需要把未來三個月的所有問題一次解決，只要先和家人（以及病人本人）對齊三句話。</p>
+      <div class="article-block">
+        <h4>第一句：明天「誰來醫院接」、「誰先在家裡等」？</h4>
+        <p>去醫院辦手續、推輪椅上車的人，跟在家裡開門、把床邊清空、準備第一餐軟食的人，最好分開由兩位家人擔任。把預計離院時間傳到群組，請一人回覆「我去接」，另一人回覆「我在家等」。若只有一人能請假，先把需要鄰居或居服協助的 2 小時圈出來。</p>
+      </div>
+      <div class="article-block">
+        <h4>第二句：離開病房前，哪一件事「還沒親手做過一次」？</h4>
+        <p>先問病人本人：「回家這幾天，你最擔心哪一個動作不方便？」再翻開出院資料，找出進食、移位或溝通上還沒親手練習過的項目，離院前請照護團隊現場示範一次（經醫護同意可錄下 30 秒重點），交給下一段時間要接手照顧的家人。</p>
+      </div>
+      <div class="article-block">
+        <h4>第三句：第一次復健「約好日期了嗎」？還在排隊的話「誰哪天再問」？</h4>
+        <p>先確認病人上午或下午較有體力。已經約好，就寫下日期、地點、陪同人與必帶文件（健保卡＋轉介單影本）；還在候補的話，絕對不要只寫「等通知」，要寫下負責回電的家人名字與哪一天再打去問，避免全家以為別人打過了。</p>
+      </div>
+      <div class="article-callout">
+        <strong>今晚就試一次（去隱私群組填空句）：</strong><br />
+        「明天 ＿＿ 出院，由 ＿＿ 去醫院接、＿＿ 先在家準備；離院前要再請醫護示範 ＿＿。第一次復健目前（已約好＿月＿日／還在候補，由＿＿於＿月＿日前再回電確認）。臨時找不到人請打備援電話 ＿＿。」
+      </div>
+    `
+  },
+  2: {
+    meta: '第 2 期（存稿預告）｜類目：02 返家照護｜預計下週五 12:00 發布',
+    title: '回到家第一晚，沒有醫院按鈴時要看哪三件事',
+    html: `
+      <p><strong>情境：</strong>剛把長輩安頓上床，晚上十點突然發現藥袋分不清楚飯前飯後、長輩睡到一半要翻身卻找不到扶手位置，在外縣市的家人電話也打不通。</p>
+      <div class="article-block">
+        <h4>三步驟核對（大字易讀版）</h4>
+        <ul>
+          <li><strong>確認床邊三物：</strong>呼叫鈴（或手機撥號捷徑）、水杯與小夜燈是否放在病人健側（有力氣的那一側）。</li>
+          <li><strong>對齊夜班與早班：</strong>寫下「下一段時間誰陪你」接替點與備援電話，不讓老伴一個人硬撐整晚。</li>
+          <li><strong>記錄第一晚異常：</strong>把半夜沒睡、嗆咳或頭暈時段寫在交接表備註，作為第 3 天回訪調整依據。</li>
+        </ul>
+      </div>
+    `
+  },
+  3: {
+    meta: '第 3 期（存稿預告）｜類目：03 復健交通｜預計第 3 週週五 12:00 發布',
+    title: '拿到復健轉介單後，出門前一定要先確認的三通電話',
+    html: `
+      <p><strong>情境：</strong>好不容易請到半天假陪家人去第一次門診復健，到了現場才發現計程車放不下折疊輪椅、診所少了轉介影本，白跑一趟又耗掉病人體力。</p>
+      <div class="article-block">
+        <h4>三通電話核對</h4>
+        <ul>
+          <li><strong>第一通問治療所：</strong>確認物理／職能治療是否分開報到、初診需攜帶轉介單正本或影本。</li>
+          <li><strong>第二通問交通：</strong>確認預約無障礙計程車或復康巴士的上下車緩衝時間（來回皆須預留）。</li>
+          <li><strong>第三通問本人：</strong>出門前 1 小時量血壓並確認精神狀態，避開容易頭暈的時段。</li>
+        </ul>
+      </div>
+    `
+  },
+  4: {
+    meta: '第 4 期（存稿預告）｜類目：04 候補改約｜預計第 4 週週五 12:00 發布',
+    title: '復健或居服還在排隊？把「等通知」改成「哪天再問」',
+    html: `
+      <p><strong>情境：</strong>醫院轉介的復健科滿額、1966 照管專員評估還要等 5 天，家人每天邊上班邊盯著手機怕漏接電話，卻又不知道何時該打去催。</p>
+      <div class="article-block">
+        <h4>三步驟推進法</h4>
+        <ul>
+          <li><strong>設定固定回電日：</strong>把候補窗口電話與「第 3 天上午 10 點再問」寫進交接表與手機行事曆。</li>
+          <li><strong>準備兩家備案：</strong>同一張表上同時記下住家車程 15 分鐘內可替代的診所或自費居服時段。</li>
+          <li><strong>改約同步通知：</strong>只要更動時段，立刻把新版本分工短句同步到家庭群組，避免舊時間撞期。</li>
+        </ul>
+      </div>
+    `
+  }
+};
+
+// 初始化導流來源
+function initSourceTracking() {
+  const params = new URLSearchParams(window.location.search);
+  let src = params.get('src') || safeGet(sessionStorage, 'dingxinju_src') || 'direct';
+  setActiveSource(src);
+
+  document.querySelectorAll('.sim-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setActiveSource(btn.dataset.src);
+    });
+  });
+}
+
+function setActiveSource(src) {
+  safeSet(sessionStorage, 'dingxinju_src', src);
+  const badge = document.getElementById('sourceBadge');
+  const labels = {
+    fb: '來源：Facebook 社團置頂留言 (?src=fb)',
+    line: '來源：LINE 官方帳號選單 (?src=line)',
+    threads: '來源：Threads 貼文連結 (?src=threads)',
+    direct: '來源：品牌基地直接造訪'
+  };
+  badge.textContent = labels[src] || labels.direct;
+
+  document.querySelectorAll('.sim-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.src === src);
+  });
+}
+
+// 讀取與儲存首週交接表
+function loadHandoverForm() {
+  const raw = safeGet(localStorage, STORAGE_FORM_KEY);
+  if (!raw) {
+    updateProgress();
+    updateShareSentence();
+    return;
+  }
+  try {
+    const data = JSON.parse(raw);
+    FORM_FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && data[id] !== undefined) el.value = data[id];
+    });
+    const checks = Array.isArray(data.checks) ? data.checks : [];
+    document.querySelectorAll('input[name="chk"]').forEach((cb) => {
+      cb.checked = checks.includes(cb.value);
+    });
+  } catch (e) {
+    console.warn('無法讀取暫存表單', e);
+  }
+  updateProgress();
+  updateShareSentence();
+}
+
+function saveHandoverForm() {
+  const data = { checks: [] };
+  FORM_FIELD_IDS.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  document.querySelectorAll('input[name="chk"]:checked').forEach((cb) => {
+    data.checks.push(cb.value);
+  });
+  safeSet(localStorage, STORAGE_FORM_KEY, JSON.stringify(data));
+  updateProgress();
+  updateShareSentence();
+}
+
+function updateProgress() {
+  const checked = document.querySelectorAll('input[name="chk"]:checked').length;
+  document.getElementById('progressText').textContent = `${checked} / 7 項已確認`;
+  document.getElementById('progressFill').style.width = `${(checked / 7) * 100}%`;
+  document.getElementById('progressBar').setAttribute('aria-valuenow', String(checked));
+}
+
+// 即時組合「去病況隱私」群組分工短句（排除 careNotes / demoDone 等隱私照護細節）
+function updateShareSentence() {
+  const val = (id, fallback) => {
+    const v = (document.getElementById(id)?.value || '').trim();
+    return v || fallback;
+  };
+  const status = val('rehabStatus', '待確認');
+  const rehabDetail =
+    status === '已確定首次復健日期'
+      ? `已約好 ${val('rehabDate', '＿＿月＿＿日')}（${val('rehabUnit', '＿＿院所')}），由 ${val('rehabCompanion', '＿＿')} 陪同。`
+      : `目前${status}，由 ${val('waitlistContact', '＿＿')} 負責聯繫，預計 ${val('nextCallDate', '＿＿日前')} 再回電確認。`;
+
+  const pref = val('preferredTime', '');
+  const prefLine = pref ? `（本人偏好時段：${pref}）` : '';
+
+  const text =
+    `【${val('patientName', '家人')}出院首週分工確認】\n` +
+    `1. 離院時間：${val('dischargeTime', '＿＿')}｜地點：${val('returnLocation', '＿＿')}\n` +
+    `2. 接送與在家準備：由 ${val('pickupPerson', '＿＿')} 去醫院接、${val('homeWaitPerson', '＿＿')} 先在家等。\n` +
+    `3. 返家第一段時間陪伴：${val('firstCaregiver', '＿＿')}｜備援電話：${val('backupPhone', '＿＿')}\n` +
+    `4. 首次復健進度${prefLine}：${rehabDetail}\n` +
+    `5. 下一步追蹤：${val('nextAction', '＿＿')}，預計 ${val('replyDeadline', '＿＿')} 前在群組回報。（本訊息僅含分工與時間，照護細節由主要照顧者另存）`;
+
+  document.getElementById('sharePreview').value = text;
+}
+
+// 載入示範案例（林小姐家庭）
+function fillSampleData() {
+  const sample = {
+    patientName: '爸爸（林先生）',
+    preferredTime: '下午血壓較穩（14:00–16:30）',
+    patientConcern: '不想上午起床頭暈去復健；希望先睡自己的床，不要住機構',
+    dischargeTime: '12/18（五）上午 10:30',
+    pickupPerson: '表哥開車＋林小姐辦手續',
+    homeWaitPerson: '媽媽先在家把一樓客廳床位清空並備軟食',
+    returnLocation: '中和住家一樓房',
+    firstCaregiver: '林小姐（週五下午至週日晚上）',
+    backupPhone: '表哥 0912-345-678',
+    careNotes: '飲水需加 1 匙增稠劑防嗆咳；起身由右側健側攙扶；血壓高於 160 暫停練習',
+    demoDone: '輪椅移位至床邊（已請護理師示範並錄影）',
+    demoTodo: '軟質飲食切法／週五早上離院前由林小姐問營養師',
+    rehabStatus: '還在排隊候補中（尚未約成）',
+    rehabUnit: '永安復健科診所（職能＋物理）',
+    rehabDate: '尚未確定（已留轉介單影本）',
+    rehabCompanion: '暫定林小姐請半天假＋無障礙計程車',
+    waitlistContact: '陳治療師 (02)2345-6789／由林小姐負責追蹤',
+    nextCallDate: '12/21（一）上午 10:00 主動再回電',
+    weekNextPerson: '白天申請自費居服員 2 小時過度，等 1966 評估核定',
+    unresolvedIssue: '1966 照管專員尚未約定到府評估時間',
+    nextAction: '林小姐週一早上確認復健候補與 1966 進度',
+    replyDeadline: '12/21（一）晚上 20:00 前回報家族群組'
+  };
+  Object.entries(sample).forEach(([k, v]) => {
+    const el = document.getElementById(k);
+    if (el) el.value = v;
+  });
+  document.querySelectorAll('input[name="chk"]').forEach((cb, idx) => {
+    cb.checked = idx < 5;
+  });
+  saveHandoverForm();
+}
+
+// 照護小誌切換
+function renderIssue(issueNum) {
+  const data = ISSUES_DATA[issueNum] || ISSUES_DATA[1];
+  const box = document.getElementById('journalContent');
+  box.innerHTML = `
+    <div class="article-meta">${data.meta}</div>
+    <h3>${data.title}</h3>
+    ${data.html}
+  `;
+  document.querySelectorAll('.issue-tab').forEach((tab) => {
+    const active = tab.dataset.issue === String(issueNum);
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+}
+
+// 名單登記與營運測試儀表板
+function getLeads() {
+  try {
+    return JSON.parse(safeGet(localStorage, STORAGE_LEADS_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function renderLeadsDashboard() {
+  const leads = getLeads();
+  const total = leads.length;
+  const intentCount = leads.filter((l) => l.intent !== 'free').length;
+  const rate = total ? Math.round((intentCount / total) * 100) : 0;
+
+  const fbCount = leads.filter((l) => l.source === 'fb').length;
+  const lineCount = leads.filter((l) => l.source === 'line').length;
+  const otherCount = total - fbCount - lineCount;
+
+  document.getElementById('metricLeads').textContent = `${total} 戶`;
+  document.getElementById('metricIntentRate').textContent = `${rate}%`;
+  document.getElementById('metricSources').textContent = `FB ${fbCount} / LINE ${lineCount} / 其他 ${otherCount}`;
+
+  const tbody = document.getElementById('leadsTableBody');
+  if (!total) {
+    tbody.innerHTML = '<tr><td colspan="7">尚無測試登記紀錄（填寫上方領表表單後即會即時記錄於本機）。</td></tr>';
+    return;
+  }
+  const intentLabel = {
+    free: '僅領表與小誌',
+    consult: '預約首週協調 (3,000)',
+    advanced: '預約 30 日陪跑 (6,800)'
+  };
+  tbody.innerHTML = leads
+    .slice()
+    .reverse()
+    .map(
+      (l) => `
+      <tr>
+        <td>${l.time}</td>
+        <td>${escapeHtml(l.name)}</td>
+        <td>${escapeHtml(l.contact)}</td>
+        <td>${escapeHtml(l.stage)}</td>
+        <td>${escapeHtml(l.need)}</td>
+        <td>${intentLabel[l.intent] || l.intent}</td>
+        <td>${escapeHtml(l.source)}</td>
+      </tr>
+    `
+    )
+    .join('');
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function exportLeadsCsv() {
+  const leads = getLeads();
+  if (!leads.length) {
+    alert('目前尚無測試名單可匯出。');
+    return;
+  }
+  const header = ['時間', '稱呼', '聯絡方式', '階段', '最卡關事項', '意向', '來源'];
+  const rows = leads.map((l) => [l.time, l.name, l.contact, l.stage, l.need, l.intent, l.source]);
+  const csv = '\uFEFF' + [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'dingxinju_leads_test.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// 事件綁定
+document.addEventListener('DOMContentLoaded', () => {
+  initSourceTracking();
+  loadHandoverForm();
+  if (new URLSearchParams(window.location.search).get('demo') === '1') {
+    fillSampleData();
+  }
+  renderIssue(1);
+  renderLeadsDashboard();
+
+  document.getElementById('handoverForm').addEventListener('input', saveHandoverForm);
+  document.getElementById('handoverForm').addEventListener('change', saveHandoverForm);
+
+  document.getElementById('loadSampleBtn').addEventListener('click', fillSampleData);
+  document.getElementById('clearFormBtn').addEventListener('click', () => {
+    document.getElementById('handoverForm').reset();
+    safeRemove(localStorage, STORAGE_FORM_KEY);
+    updateProgress();
+    updateShareSentence();
+  });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+
+  document.querySelectorAll('.issue-tab').forEach((tab) => {
+    tab.addEventListener('click', () => renderIssue(tab.dataset.issue));
+  });
+
+  document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('regIntent').value = btn.dataset.selectPlan;
+    });
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const leads = getLeads();
+    const src = safeGet(sessionStorage, 'dingxinju_src') || 'direct';
+    const entry = {
+      time: new Date().toLocaleString('zh-TW', { hour12: false }),
+      name: document.getElementById('regName').value.trim(),
+      contact: document.getElementById('regContact').value.trim(),
+      stage: document.getElementById('regStage').value,
+      need: document.getElementById('regNeed').value,
+      intent: document.getElementById('regIntent').value,
+      source: src
+    };
+    leads.push(entry);
+    safeSet(localStorage, STORAGE_LEADS_KEY, JSON.stringify(leads));
+    renderLeadsDashboard();
+
+    const resBox = document.getElementById('registerResult');
+    resBox.hidden = false;
+    resBox.innerHTML = `
+      <strong>已收到「${escapeHtml(entry.name)}」的登記（來源標籤：${escapeHtml(src)}）！</strong><br />
+      定心居第一封確認回覆：「您目前最卡關的是『${escapeHtml(entry.need)}』。${
+        entry.intent === 'free'
+          ? '我們已為您保留本週五《照護小誌》寄送名單，上方交接表可隨時修改與列印。'
+          : '協調員將於平日晚間依您留下的聯絡方式與您核對窗口、時段與實際報價範圍。'
+      }」
+    `;
+    e.target.reset();
+  });
+
+  document.getElementById('exportLeadsBtn').addEventListener('click', exportLeadsCsv);
+  document.getElementById('clearLeadsBtn').addEventListener('click', () => {
+    safeRemove(localStorage, STORAGE_LEADS_KEY);
+    renderLeadsDashboard();
+  });
+});
+
+  </script>
+</body>
+</html>
